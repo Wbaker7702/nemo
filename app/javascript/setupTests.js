@@ -47,7 +47,8 @@ jest.mock('react-select2-wrapper/css/select2.css', () => undefined);
 window.I18n = I18n;
 
 try {
-  require('../assets/javascripts/i18n/translations');
+  // eslint-disable-next-line import/extensions
+  require('../assets/javascripts/i18n/translations.js');
 } catch (error) {
   // eslint-disable-next-line no-console
   console.error('Failed to find translations. Did you run `rails i18n:js:export` yet?');

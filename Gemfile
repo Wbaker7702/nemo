@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-source "http://rubygems.org"
+source "https://rubygems.org"
 
 gem "rails", "~> 7.2.4"
 
@@ -21,6 +21,7 @@ gem "eventmachine", "~> 1.2", platform: :ruby
 gem "exception_notification", "~> 5.0", ">= 5.0.0"
 gem "friendly_id", "~> 5.1"
 gem "observer"
+gem "ostruct"
 gem "phony", "~> 2.15"
 gem "rack-attack", "~> 6.3"
 gem "rake", "~> 13.0"
@@ -52,7 +53,6 @@ gem "select2-rails", "~> 4.0"
 gem "spinjs-rails", "~> 1.4.0" # Breaking changes in v1.4 (spin.js v2.0).
 gem "uglifier", "~> 4.2"
 gem "shakapacker", "~> 10.3.2"
-gem "shakapacker", "~> 8.4.0"
 
 # Authz and Authn
 gem "authlogic", "~> 6.1"
@@ -119,12 +119,12 @@ gem "whenever", "~> 1.0", require: false
 gem "i18n-country-translations", "~> 2.0", ">= 2.0.0"
 gem "i18n-js", "~> 3.0"
 gem "iso-639", "~> 0.3.5"
-gem "rails-i18n", "~> 8.0", ">= 8.0.0"
+gem "rails-i18n", "~> 7.0"
 
 # Analytics
 gem "scout_apm", "~> 5.0"
 gem "sentry-ruby", "~> 5.0"
-gem "sentry-rails", "~> 6.0", ">= 6.0.0" # rubocop:disable Bundler/OrderedGems
+gem "sentry-rails", "~> 5.0" # rubocop:disable Bundler/OrderedGems
 
 gem "sprockets"
 
