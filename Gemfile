@@ -2,7 +2,7 @@
 
 source "https://rubygems.org"
 
-gem "rails", "~> 7.2.4"
+gem "rails", "~> 8.0.5"
 
 # Force some gems to older versions to prevent error in prod:
 # "You have already activated base64 0.1.1, but your Gemfile requires base64 0.2.0. Since base64 is a default gem, ..."
@@ -29,7 +29,7 @@ gem "random_data", "~> 1.6" # Deprecated: Use Faker instead
 gem "recaptcha", "~> 3.4", require: "recaptcha/rails" # Small change in v4, we should upgrade eventually.
 gem "responders", "~> 3.0"
 gem "rqrcode", "~> 1.1"
-gem "rubyzip", "~> 2.3", require: "zip" # Explicitly specify name (https://stackoverflow.com/a/32740666/763231)
+gem "rubyzip", "~> 3.4", require: "zip" # Explicitly specify name (https://stackoverflow.com/a/32740666/763231)
 gem "spreadsheet" # For XLSForm export
 gem "term-ansicolor", "~> 1.3"
 gem "terrapin", "~> 0.6.0"
@@ -119,7 +119,7 @@ gem "whenever", "~> 1.0", require: false
 gem "i18n-country-translations", "~> 2.0", ">= 2.0.0"
 gem "i18n-js", "~> 3.0"
 gem "iso-639", "~> 0.3.5"
-gem "rails-i18n", "~> 7.0"
+gem "rails-i18n", "~> 8.0"
 
 # Analytics
 gem "scout_apm", "~> 5.0"
@@ -142,7 +142,8 @@ group :development do
   gem "rails-erd", "~> 1.6"
 
   # N+1 detection. Config is in environments/development.rb
-  gem "bullet", "~> 7.1"
+  gem "bullet", "~> 8.0"
+  gem "annotaterb", "~> 4.26"
 
   # Great for debugging i18n paths (uncomment temporarily when needed).
   # gem "i18n-debug", "~> 1.1"
@@ -167,7 +168,7 @@ group :development, :test do
   # system specs
   gem "capybara", "~> 3.30"
   gem "launchy", "~> 2.5" # For auto-opening capybara html file
-  gem "puma", "~> 6.4"
+  gem "puma", "~> 7.2"
   gem "selenium-webdriver", "~> 4.17"
 
   # External request capture
@@ -177,7 +178,6 @@ group :development, :test do
   # gem "i18n-debug", "~> 1.1" # Great for debugging i18n paths. Uncomment temporarily when neeeded.
 
   # Misc
-  gem "annotate", "~> 3.1"
   gem "assert_difference", "~> 1.0" # Deprecated: Barely used, convert usage to something else.
   gem "awesome_print", "~> 1.6"
   gem "db-query-matchers", "~> 0.10"

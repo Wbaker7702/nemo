@@ -42,7 +42,7 @@ module Utils
     private
 
     def zip(zipfile_name, download_scope)
-      Zip::File.open(zipfile_name, Zip::File::CREATE) do |zipfile|
+      Zip::File.open(zipfile_name, create: true) do |zipfile|
         download_scope.each do |response|
           next unless response.odk_xml.present?
           zip_xml(zipfile, response)

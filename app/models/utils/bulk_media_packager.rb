@@ -38,7 +38,7 @@ module Utils
     private
 
     def zip(zipfile_name, media_ids)
-      Zip::File.open(zipfile_name, Zip::File::CREATE) do |zipfile|
+      Zip::File.open(zipfile_name, create: true) do |zipfile|
         media_ids.each do |media_id|
           zip_media(::Media::Object.find(media_id).item, zipfile)
         rescue Zip::EntryExistsError => e

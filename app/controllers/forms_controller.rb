@@ -269,7 +269,7 @@ class FormsController < ApplicationController
 
   # Given a set of forms, put them all in a zip file for download.
   def zip_all(zipfile_path, forms)
-    Zip::File.open(zipfile_path, Zip::File::CREATE) do |zipfile|
+    Zip::File.open(zipfile_path, create: true) do |zipfile|
       forms.each do |form|
         form_name = "form-#{form.name.dasherize}-#{Time.zone.today}.xml"
         zipfile.get_output_stream(form_name) { |f| f.write(form.odk_xml.download) }
