@@ -23,6 +23,17 @@ describe "authorization" do
     assert_can_access(user, "/en/logout", method: :delete, redirected_to: "/en/logged-out")
   end
 
+  it "does not redirect a guest to an external referer after login" do
+    user = create(:user)
+
+    post "/en/admin/missions.xml",
+      headers: { "HTTP_REFERER" => "https://attacker.example/" }
+    expect(response).to redirect_to("/en/login")
+
+    login_without_redirect(user)
+    expect(response).not_to redirect_to("https://attacker.example/")
+  end
+
   it "guest redirected to login page with message if unauthorized" do
     assert_can_access(nil, "/en/admin/missions", redirected_to: "/en/login")
     assert_select("div.alert-danger", /must login/)

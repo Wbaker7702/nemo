@@ -66,7 +66,7 @@ module ApplicationController::LoginLogistics
                           elsif request.referer
                             # No need to redirect to the login page if that's where they came from
                             # (e.g. for InvalidAuthenticityToken).
-                            request.referer unless request.referer.match?(%r{/login\z})
+                            url_from(request.referer) unless request.referer.match?(%r{/login\z})
                             # Otherwise store nothing.
                           end
   end

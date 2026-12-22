@@ -88,10 +88,13 @@ ODataController.class_eval do # rubocop:disable Metrics/BlockLength
     # who can see all responses in a mission.
     old = Results::ResponseJsonGenerator::BASE_URL_PLACEHOLDER
     new = request.base_url
+    connection = Response.connection
+    old = connection.quote(old)
+    new = connection.quote(new)
     response = Response
       .where(form_id: form.id)
       .order(created_at: :desc)
-      .select("*, replace(cached_json::text, '#{old}', '#{new}')::jsonb AS cached_json")
+      .select(Arel.sql("*, replace(cached_json::text, #{old}, #{new})::jsonb AS cached_json"))
     entity = schema.add_entity_type(response, name: OData::FormDecorator.new(form).responses_name,
                                               url_name: OData::FormDecorator.new(form).responses_url,
                                               reflect_on_associations: false)

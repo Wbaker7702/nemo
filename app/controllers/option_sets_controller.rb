@@ -61,7 +61,7 @@ class OptionSetsController < ApplicationController
     send_data(generate_csv, filename: "#{@option_set.name}.csv")
   rescue MissingTranslationError
     flash[:error] = t("activerecord.errors.models.option.missing_level_translation", locale_name: I18n.locale)
-    redirect_to(request.referer) # Reload page.
+    redirect_to(url_from(request.referer) || option_sets_path) # Reload page safely.
   end
 
   # always via AJAX

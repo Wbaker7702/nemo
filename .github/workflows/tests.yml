@@ -28,9 +28,11 @@ jobs:
           --health-retries 5
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v5
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
       - name: Ruby gem cache
         id: cache-gems
         uses: actions/cache@v4
@@ -46,12 +48,12 @@ jobs:
       - name: Install gems
         run: bundle install --jobs 4 --retry 3
       - name: Setup Node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Find yarn cache location
         id: yarn-cache
-        run: echo "::set-output name=dir::$(yarn cache dir)"
+        run: echo "dir=$(yarn cache dir)" >> "$GITHUB_OUTPUT"
       - name: JS package cache
         id: cache-packages
         uses: actions/cache@v4
